@@ -172,26 +172,39 @@
    No borders, no shadows, no glow. Red = live/danger, gold = leader/active.
    ========================================================= */
 :root {
-  --turf-a: #0e3b29;
-  --turf-b: #124530;
-  --turf-hover: #165136;
-  --shell: #0a2e20;
-  --dock: #071f16;
-  --ink: #f3f5ee;
-  --muted: #9fc3ae;
-  --red: #d7262e;
-  --red-deep: #4b1417;
-  --gold: #c9a24a;
-  --gold-ink: #1d1606;
+  /* Daylight ground: content reads dark-on-light; green frames the page. */
+  --turf-a: #ffffff;
+  --turf-b: #eef3ec;
+  --turf-hover: #e1e9e2;
+  --shell: #f3f5f0;
+  --dock: #e6ece5;
+  --ink: #10261b;
+  --muted: #4f6a5b;
+  --red: #b81f27;
+  --red-deep: #fde3e4;
+  --on-red-deep: #8f1b20;
+  --gold: #7d5f14;
+  --gold-ink: #ffffff;
+  --gold-hover: #664d0f;
   --yellow-card: #f2c230;
+  --pitch: #0e3b29;
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --ui: 'Be Vietnam Pro', system-ui, sans-serif;
   --head: 60px;
   --dockh: 64px;
   --r: 4px;
   --shell-w: 1240px;
-  color-scheme: dark;
+  color-scheme: light;
 }
+
+/* Floodlit zones: the brand green frames header, hero, feature band, footer, docks. */
+.v2-header, .op-header, .op-hero, .hx-media, .v2-footer, .v2-mobile-nav, .op-mobile-dock, .auth-aside {
+  --turf-a: #0e3b29; --turf-b: #124530; --turf-hover: #165136; --shell: #0a2e20; --dock: #071f16;
+  --ink: #f3f5ee; --muted: #9fc3ae; --red: #d7262e; --red-deep: #4b1417; --on-red-deep: #ffd9da;
+  --gold: #c9a24a; --gold-ink: #1d1606; --gold-hover: #d8b35d;
+  color-scheme: dark; color: var(--ink);
+}
+.op-hero { background: var(--shell); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 56px); }
@@ -268,7 +281,7 @@ svg[aria-hidden] { width: 18px; height: 18px; flex: none; }
   width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r);
   background: var(--turf-a); color: var(--ink); font-size: 16px;
 }
-.v2-search input::placeholder, .op-search input::placeholder, .auth-dialog input::placeholder, .premium-filters input::placeholder { color: #9fc3ae; }
+.v2-search input::placeholder, .op-search input::placeholder, .auth-dialog input::placeholder, .premium-filters input::placeholder { color: var(--muted); }
 .v2-search > div { margin-top: 8px; }
 .v2-search > div a { display: block; padding: 12px 14px; font-weight: 600; }
 .v2-search > div a:nth-child(odd) { background: var(--turf-a); }
@@ -417,7 +430,7 @@ i.hx-badge { display: grid; place-items: center; background: var(--c); color: #f
 .auth-close:hover { background: var(--turf-a); color: var(--ink); }
 .google-auth { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; border-radius: var(--r); background: var(--ink); color: var(--shell); font-weight: 600; }
 .google-auth .g-mark { width: 20px; height: 20px; flex: none; }
-.google-auth:hover { background: #fff; }
+.google-auth:hover { background: var(--pitch); color: #fff; }
 .auth-divider { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: center; margin: 20px 0; color: var(--muted); font-size: 13px; }
 
 .auth-dialog form { display: grid; gap: 16px; }
@@ -427,12 +440,12 @@ i.hx-badge { display: grid; place-items: center; background: var(--c); color: #f
 .forgot-password { justify-self: end; color: var(--ink); font-size: 14px; font-weight: 500; margin-top: -6px; }
 .forgot-password:hover, .auth-switch a:hover { color: var(--gold); }
 .auth-dialog button[type=submit] { height: 52px; border-radius: var(--r); background: var(--gold); color: var(--gold-ink); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin-top: 4px; }
-.auth-dialog button[type=submit]:hover { background: #d8b35d; }
+.auth-dialog button[type=submit]:hover { background: var(--gold-hover); }
 .auth-dialog button:disabled { opacity: .6; cursor: progress; }
 .auth-switch { margin-top: 20px; text-align: center; color: var(--muted); font-size: 14px; }
 .auth-switch a { color: var(--ink); font-weight: 600; }
 .auth-message { margin-top: 16px; padding: 12px 14px; border-radius: var(--r); font-size: 14px; }
-.auth-message.error { background: var(--red-deep); color: #ffd9da; }
+.auth-message.error { background: var(--red-deep); color: var(--on-red-deep); }
 .auth-message.info { background: var(--shell); color: var(--ink); }
 
 /* =========================================================
@@ -693,8 +706,8 @@ span.op-live { padding: 2px 8px; border-radius: 2px; background: var(--red); col
 .custom-actions button { padding: 8px 14px; border-radius: var(--r); background: var(--turf-a); font-weight: 600; font-size: 14px; }
 .custom-actions button:hover { background: var(--turf-b); }
 .custom-rule-note, .custom-muted { color: var(--muted); font-size: 13px; }
-.custom-warning { padding: 12px 14px; border-radius: var(--r); background: var(--red-deep); color: #ffd9da; font-size: 14px; }
-.custom-error { color: #ffb3b6; font-size: 14px; }
+.custom-warning { padding: 12px 14px; border-radius: var(--r); background: var(--red-deep); color: var(--on-red-deep); font-size: 14px; }
+.custom-error { color: var(--red); font-size: 14px; }
 .custom-section { display: grid; gap: 12px; }
 .custom-section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .custom-section-head h3 { font-size: 22px; font-weight: 700; text-transform: uppercase; }
