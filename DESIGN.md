@@ -17,6 +17,7 @@ colors:
   gold-hover: "#664d0f"
   yellow-card: "#f2c230"
   pitch: "#0e3b29"
+  line: "#d3ddd2"
   floodlit-shell: "#0a2e20"
   floodlit-turf-a: "#0e3b29"
   floodlit-turf-b: "#124530"
@@ -30,10 +31,11 @@ colors:
   floodlit-gold: "#c9a24a"
   floodlit-gold-ink: "#1d1606"
   floodlit-gold-hover: "#d8b35d"
+  floodlit-line: "#24573f"
 typography:
   display:
     fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(44px, 7.2vw, 84px)"
+    fontSize: "clamp(36px, 4.6vw, 56px)"
     fontWeight: 800
     lineHeight: 1.04
     letterSpacing: "-0.005em"
@@ -106,6 +108,15 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.r}"
     size: "40px"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.r}"
+    height: "46px"
+    padding: "0 20px"
+  framed-block:
+    backgroundColor: "{colors.turf-a}"
+    rounded: "{rounded.r}"
   input:
     backgroundColor: "{colors.turf-a}"
     textColor: "{colors.ink}"
@@ -162,14 +173,14 @@ components:
 
 **Creative North Star: "Sân cỏ dưới đèn" (the floodlit S7 pitch at 18:30)**
 
-Content reads in daylight; the floodlit pitch frames it. Data surfaces (schedules, tables, squads, forms) sit on a pale grass-tinted ground in dark green ink, while the header, tournament hero, home media band, footer, mobile docks and auth aside are floodlit zones that keep the original deep turf greens. Inside both, every list, table, schedule, squad and menu is a run of two-tone mown bands laid edge to edge, and structure comes from tone steps, never from lines, cards or shadows. Numbers, times, team names and headings are set in tall condensed uppercase like a stadium scoreboard.
+Content reads in daylight; the floodlit pitch frames it. Data surfaces (schedules, tables, squads, forms) sit on a pale grass-tinted ground in dark green ink, while the header, tournament hero, home media band, footer, mobile docks and auth aside are floodlit zones that keep the original deep turf greens. Large blocks (fixture groups, tables, tiles, panels, the auth dialog) are framed by a 1px hairline in the `line` tone; inside a frame, rows either alternate as two-tone mown bands or, on the home fixture groups and featured list, sit on one fill split by hairlines. There are no shadows. Numbers, times, team names and headings are set in tall condensed uppercase like a stadium scoreboard.
 
 Density is operational: phone-first, one tap to today's match, score and standings. Colour beyond green is scarce and semantic. Logo red means something is live, a red card or an error; logo gold means leader, active or selected. The system refuses the floating white-card score app and the neon-on-black dashboard; an all-green page was tried and found tiring to read.
 
 **Key Characteristics:**
 - Two zones: a light daylight ground for content, a floodlit deep-green frame for chrome and hero.
 - Flat fills in close tone steps; depth by tone, not elevation.
-- Alternating mown bands carry every list, with no gaps and no dividers.
+- 1px `line` hairlines frame large blocks; rows inside are mown bands or hairline-split.
 - Barlow Condensed uppercase for anything a scoreboard would show; Be Vietnam Pro for UI prose.
 - Tabular numerals site-wide.
 - Red and gold are signals, not decoration.
@@ -192,7 +203,8 @@ Two token sets with the same names. `:root` is the daylight set (`color-scheme: 
 ### Neutral
 - **Daylight Shell** (shell #f3f5f0): page ground, tab bar, modal sheet, auth inputs. Floodlit shell #0a2e20 grounds the tournament hero.
 - **Mown Light / Mown Dark** (turf-a #ffffff / turf-b #eef3ec): the alternating band pair; also inputs, quiet buttons and empty states. Floodlit pair #0e3b29 / #124530.
-- **Hover Grass** (turf-hover #e1e9e2 / #165136): row hover, scrollbar thumb, link underline colour.
+- **Hover Grass** (turf-hover #e1e9e2 / #165136): row hover, outline-button hover, scrollbar thumb, link underline colour.
+- **Hairline** (line #d3ddd2 / #24573f): the only border colour: 1px frames on large blocks, row splits inside home fixture groups and the featured list, the hero stats dividers, outline-button stroke.
 - **Dock Grass** (dock #e6ece5 / #071f16): sticky date and round bands, table heads, score plates, segmented trough in daylight; header bar, mobile docks and footer ground when floodlit.
 - **Pitch Mist** (muted #4f6a5b / #9fc3ae): secondary text, metadata, idle nav and tab labels, placeholders. Clears 4.5:1 on every ground in its zone, hover included (4.78:1 / 4.81:1).
 
@@ -211,7 +223,7 @@ Two token sets with the same names. `:root` is the daylight set (`color-scheme: 
 **Character:** A scoreboard face for facts and a clear Vietnamese-first sans for everything you read. Tabular numerals are set on `body`, so every score and table column aligns.
 
 ### Hierarchy
-- **Display** (800, fluid 44 to 84px, 1.04, uppercase): the home "today" headline only; on phones clamp(44px, 14vw, 64px).
+- **Display** (800, fluid 36 to 56px, 1.04, uppercase): the home "Hôm nay có N trận" h2, count in gold; phones clamp(34px, 10vw, 48px). The home hero h1 is 800 at clamp(32px, 3.6vw, 50px), max 26ch, balanced (clamp(30px, 8.6vw, 38px) on phones), followed by the gold Barlow 700 slogan at clamp(20px, 2vw, 26px) and a 16px muted lead (58ch). Hero stats numerals are 800 40px.
 - **Headline** (800, fluid 34 to 52px, 1.04, uppercase): home section heads; tournament hero h1 uses 800 at clamp(30px, 3.4vw, 46px), max 32ch, balanced.
 - **Title** (800, 28px, uppercase): tournament panel heads (24px under 640px); modal and auth heads 26 to 40px.
 - **Band** (700, 17px, +0.03em, uppercase): sticky date and round bands; tabs are 700 at 18px uppercase.
@@ -224,7 +236,7 @@ Two token sets with the same names. `:root` is the daylight set (`color-scheme: 
 
 ## Layout
 
-Single shell `min(100% - 32px, 1240px)` on the daylight ground; 24px gutters below 640px, where bands and tables bleed to the screen edge (negative 12px margins) so stripes run full width. Header is a 60px sticky floodlit bar (56px under 900px). Home: today column beside a 360px "đang diễn ra" rail (48px gap), stacking at 1080px; sections pad 56px vertically (44px on phones); league grid 4 to 3 to 1 columns. Tournament pages: floodlit hero, daylight sticky tab bar under the header, then panels; sticky round/date bands sit under the tabs. Sponsor rails occupy 200px side columns up to a 1520px shell and drop below content at 1200px.
+Single shell `min(100% - 32px, 1240px)` on the daylight ground; 24px gutters below 640px, where bands and tables bleed to the screen edge (negative 12px margins) so stripes run full width. Header is a 60px sticky floodlit bar (56px under 900px). Home: floodlit hero (copy beside a three-cell stats frame, stacking at 1080px; stats hidden at 640px and below), then the today column of per-tournament fixture groups beside a 360px sticky "Giải đấu nổi bật" rail (48px gap), stacking at 1080px; sections pad 56px vertically (44px on phones); league grid 4 to 3 to 1 columns. Tournament pages: floodlit hero, daylight sticky tab bar under the header, then panels; sticky round/date bands sit under the tabs. Sponsor rails occupy 200px side columns up to a 1520px shell and drop below content at 1200px.
 
 Breakpoints: 1200 (sponsor rails stack), 1080 (single column, icon-only search), 900 (bottom dock nav of five items, 64px plus safe area; header links collapse to a menu; fixtures reflow to time/group/result over teams over pitch), 640 (edge-bleed lists, type step-down, modal becomes a bottom sheet), 600 (discipline table drops a column).
 
@@ -232,10 +244,10 @@ Spacing rhythm: 8 / 12 / 16 inside rows, 24 to 28 between blocks, 48 to 56 betwe
 
 ## Elevation & Depth
 
-Flat. There are no box-shadows, glows or gradients anywhere in the build. Depth is tonal and zonal: the floodlit green frame against the daylight ground is the largest step; inside each zone dock carries sticky bands and table heads, shell is ground, turf-a / turf-b carry content, turf-hover marks interaction. The only overlay is the modal backdrop `rgb(3 14 9 / .82)`.
+Flat. There are no box-shadows, glows or gradients anywhere in the build. Depth is tonal and zonal, with hairline frames: the floodlit green frame against the daylight ground is the largest step; inside each zone dock carries sticky bands and table heads, shell is ground, turf-a / turf-b carry content, turf-hover marks interaction. The only overlay is the modal backdrop `rgb(3 14 9 / .82)`.
 
 ### Named Rules
-**The No-Line Rule.** Separation is a change of tone or zone, never a border, divider, card outline or shadow. Inputs are borderless tonal fills; focus is a 2px gold outline.
+**The Hairline Rule.** Borders are 1px `var(--line)` and nothing else, used to frame large blocks (fixture groups, featured list, league tiles, row lists, club lists, services, tournament fixture lists, table wraps, info lists, discipline grids and summaries, brackets and bracket matches, result events, sponsor cards, the auth dialog, hero stats) and to split rows inside the home fixture groups and featured list. Frames take the 4px radius with overflow hidden. Inputs stay borderless tonal fills; focus is a 2px gold outline; never a shadow.
 
 ## Shapes
 
@@ -247,6 +259,7 @@ Tiny radii only: 2px for chips and card glyphs, 3px for score plates, filters an
 - **Primary:** ink fill, shell text, 4px; it inverts by zone. Floodlit (header "Đăng nhập", media-band CTA in Barlow 20px uppercase): off-white fill, hover pure white. Daylight (Google auth, 48px): dark ink fill, hover pitch green with white text.
 - **Commit:** gold fill, gold-ink text, 52px tall, Barlow 20px uppercase; the auth submit. Hover gold-hover.
 - **Quiet / icon:** turf-a square 40px, 4px; hover steps to turf-b.
+- **Hero pair (`.hx-btn`):** 46px tall, Barlow 18px uppercase, 4px. Primary is gold fill and stroke with gold-ink text, hover gold-hover; outline is a 1px line stroke with ink text, hover turf-hover. On phones they share the row at 42px / 15px. The featured rail's "Xem toàn bộ N giải" is a full-width outline button.
 - **Text link action:** ink, 600, underline offset 3px in turf-hover.
 
 ### Chips
@@ -267,8 +280,14 @@ Tiny radii only: 2px for chips and card glyphs, 3px for score plates, filters an
 - **Tabs:** sticky on the daylight shell, Barlow 18px uppercase muted; active gold with a 3px gold underline bar.
 - **Mobile dock (<900px):** fixed five-up floodlit dock, 22px icons over 12px 600 labels, current gold.
 
+### Home Hero
+Floodlit band (it redeclares the floodlit tokens on `.hx-hero`): SEO h1, gold slogan "Trọn vẹn từng khoảnh khắc.", muted lead, the hero button pair, and a `dl` of three stats (tournaments, teams, matches updated) in a hairline frame split by vertical hairlines.
+
+### Fixture Groups and Featured Rail
+Today's fixtures are grouped per tournament: each `.hx-group` is a white hairline frame whose head is a dock row (32px logo, 15px 600 name clamped to two lines, muted count, chevron) over a hairline, with fixture rows on one white fill split by hairlines and hovering to turf-hover. The sticky "Giải đấu nổi bật" rail is the same frame: 40px logo, name, muted dates, then a foot of state chip, 4px progress bar on dock with a gold fill, and a Barlow "N/M trận" count, closed by the outline "see all" button.
+
 ### Mown Band List (signature)
-Every list (fixtures, standings, scorers, cards, squads, search results, menus, info rows) alternates turf-a / turf-b with zero gap, hovers to turf-hover, and is headed by a sticky dock band. Table heads are dock with 12px muted labels. Fixture rows: Barlow time over muted date, team badges + uppercase names, scores in a dock score plate, status chip. Leader is marked in gold (rank tile or rank numeral), not by colouring the whole row.
+Inside their hairline frames, tournament lists (fixtures, standings, scorers, cards, squads, info rows) and search results, menus and home row lists alternate turf-a / turf-b with zero gap, hovers to turf-hover, and is headed by a sticky dock band. Table heads are dock with 12px muted labels. Fixture rows: Barlow time over muted date, team badges + uppercase names, scores in a dock score plate, status chip. Leader is marked in gold (rank tile or rank numeral), not by colouring the whole row.
 
 ### Motion
 One moment: home fixture rows "mow" in with `clip-path: inset(0 100% 0 0)` to full over 0.5s `cubic-bezier(.2,.7,.2,1)`, staggered 50ms up to 200ms, only under `prefers-reduced-motion: no-preference`. Everything else is 0.15s colour/background transitions, a 3px arrow nudge on "xem thêm", a 1.04 image zoom on league covers, and modal fade/rise (0.18s / 0.24s). Reduced motion collapses all durations.
@@ -277,7 +296,8 @@ One moment: home fixture rows "mow" in with `clip-path: inset(0 100% 0 0)` to fu
 
 ### Do:
 - **Do** put data on the daylight ground and keep the deep green for the frame (header, hero, media band, footer, docks, auth aside).
-- **Do** separate every list row by alternating turf-a and turf-b with no gap.
+- **Do** frame large blocks with a 1px `line` hairline at 4px radius.
+- **Do** inside a frame, either alternate turf-a / turf-b with no gap or split one fill with hairlines; never both.
 - **Do** head grouped lists with a sticky dock band in Barlow 17px uppercase.
 - **Do** set times, scores, ranks, points, team names and headings in Barlow Condensed uppercase with tabular numerals.
 - **Do** keep red for live, livestream, red cards and errors; gold for leader, active and selected.
@@ -285,9 +305,9 @@ One moment: home fixture rows "mow" in with `clip-path: inset(0 100% 0 0)` to fu
 - **Do** bleed bands to the screen edge on phones.
 
 ### Don't:
-- **Don't** use borders, dividers, outlined cards or box-shadows to separate content.
+- **Don't** use any border other than 1px `var(--line)`, or any box-shadow.
 - **Don't** add glows, neon accents or decorative gradients.
-- **Don't** float white cards with gaps, borders or shadows; white is a band in the mown run, not a card.
+- **Don't** add hairlines to small controls, inputs or chips; only blocks and the outline button carry one.
 - **Don't** turn content surfaces green again or hard-code one zone's hex inside the other.
 - **Don't** use radii above 4px on controls or 6px on sheets.
 - **Don't** add a second entrance animation; the mow reveal is the only one.
