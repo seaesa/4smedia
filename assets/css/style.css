@@ -1014,16 +1014,47 @@ span.op-live { padding: 2px 8px; border-radius: 2px; background: var(--red); col
 
 /* ---------- hero photo: real S7 night match, scrimmed toward the copy side ---------- */
 .hx-hero { position: relative; isolation: isolate; overflow: hidden; }
-.hx-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; }
+.hx-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .hx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgb(10 46 32 / .96) 0%, rgb(10 46 32 / .88) 38%, rgb(10 46 32 / .45) 72%, rgb(10 46 32 / .25) 100%); }
 .hx-hero-inner { min-height: 440px; }
 .hx-stats { background: rgb(7 31 22 / .78); }
-.hx-credit { position: absolute; right: 12px; bottom: 8px; margin: 0; color: rgb(243 245 238 / .78); font-size: 11px; }
-.hx-credit a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 1080px) { .hx-hero-inner { min-height: 0; } }
 @media (max-width: 640px) {
-  .hx-hero-photo { object-position: 62% 50%; }
+  .hx-hero-photo { object-position: 45% 30%; }
   .hx-hero::before { background: linear-gradient(180deg, rgb(10 46 32 / .6) 0%, rgb(10 46 32 / .8) 50%, rgb(10 46 32 / .94) 100%); }
-  .hx-credit { position: static; padding: 0 16px 10px; text-align: right; }
+}
+
+/* ---------- hot matches rail ---------- */
+.hx-featured li a.hx-hot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; }
+.hx-hot-teams { display: grid; gap: 6px; }
+.hx-hot-team { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; color: var(--muted); }
+.hx-featured .hx-hot-team .hx-badge { width: 24px; height: 24px; font-size: 11px; }
+.hx-featured .hx-hot-team b { -webkit-line-clamp: 1; font: 700 16px/1.2 var(--display); text-transform: uppercase; color: inherit; }
+.hx-hot-team em { font: 800 20px/1 var(--display); font-style: normal; font-variant-numeric: tabular-nums; color: inherit; }
+.hx-hot-team em small { display: inline; margin-left: 4px; font-size: 14px; color: var(--muted); }
+.hx-hot-team.win { color: var(--ink); }
+.hx-featured .hx-hot-meta { margin-top: 2px; color: var(--ink); font-size: 13px; }
+.hx-featured .hx-hot-t { margin-top: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.hx-date b { color: var(--ink); font-weight: 700; }
+
+/* ---------- media: photo banner, brand left, services right ---------- */
+.hx-media { position: relative; isolation: isolate; overflow: hidden; background: var(--shell); }
+.hx-media-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hx-media::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgb(10 46 32 / .94) 0%, rgb(10 46 32 / .82) 45%, rgb(10 46 32 / .7) 100%); }
+.hx-media-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.hx-media-logo { display: block; width: 168px; height: auto; margin-bottom: 24px; }
+.hx-media-copy h2 { max-width: 16ch; }
+.hx-media-copy > p { margin-bottom: 0; }
+.hx-media .hx-services { border-color: var(--line); background: rgb(7 31 22 / .72); }
+.hx-media .hx-services li, .hx-media .hx-services li:nth-child(odd), .hx-media .hx-services li:nth-child(even) { background: none; padding: 16px 20px; }
+.hx-media .hx-services li + li { border-top: 1px solid var(--line); }
+@media (max-width: 1080px) {
+  .hx-media-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hx-media::before { background: rgb(10 46 32 / .86); }
+}
+@media (max-width: 640px) {
+  .hx-media-logo { width: 120px; margin-bottom: 16px; }
+  .hx-media .hx-services li, .hx-media .hx-services li:nth-child(odd), .hx-media .hx-services li:nth-child(even) { padding: 14px 16px; }
 }
