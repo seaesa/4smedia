@@ -951,7 +951,7 @@ span.op-live { padding: 2px 8px; border-radius: 2px; background: var(--red); col
 .hx-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
 .hx-btn.primary:hover { background: var(--gold-hover); }
 .hx-btn svg { width: 18px; height: 18px; }
-.hx-stats { display: grid; grid-template-columns: repeat(3, auto); border: 1px solid var(--line); border-radius: var(--r); }
+.hx-stats { display: grid; grid-template-columns: repeat(3, auto); align-self: start; background: rgb(7 31 22 / .78); border: 1px solid var(--line); border-radius: var(--r); }
 .hx-stats > div { display: grid; gap: 2px; padding: 14px 22px; }
 .hx-stats > div + div { border-left: 1px solid var(--line); }
 .hx-stats dt { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -1014,14 +1014,14 @@ span.op-live { padding: 2px 8px; border-radius: 2px; background: var(--red); col
 
 /* ---------- hero photo: real S7 night match, scrimmed toward the copy side ---------- */
 .hx-hero { position: relative; isolation: isolate; overflow: hidden; }
-.hx-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.hx-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; filter: saturate(1.15) contrast(1.08); }
 .hx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgb(10 46 32 / .96) 0%, rgb(10 46 32 / .88) 38%, rgb(10 46 32 / .45) 72%, rgb(10 46 32 / .25) 100%); }
+  background: linear-gradient(90deg, rgb(10 46 32 / .92) 0%, rgb(10 46 32 / .78) 42%, rgb(10 46 32 / .25) 75%, rgb(10 46 32 / .15) 100%); }
 .hx-hero-inner { min-height: 440px; }
 .hx-stats { background: rgb(7 31 22 / .78); }
 @media (max-width: 1080px) { .hx-hero-inner { min-height: 0; } }
 @media (max-width: 640px) {
-  .hx-hero-photo { object-position: 45% 30%; }
+  .hx-hero-photo { object-position: 62% 55%; }
   .hx-hero::before { background: linear-gradient(180deg, rgb(10 46 32 / .6) 0%, rgb(10 46 32 / .8) 50%, rgb(10 46 32 / .94) 100%); }
 }
 
