@@ -3,522 +3,374 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4S Media</title>
-  <meta name="description" content="Hệ thống quản lý giải bóng đá của 4S Media">
-  <link rel="preload" as="image" href="/assets/img/4smedia-logo.png">
-  <link rel="icon" href="/assets/img/4smedia-logo.png">
+  <meta name="theme-color" content="#0a2e20">
+  <title>Lịch thi đấu | 4S Media</title>
+  <meta name="description" content="4S Media — lịch thi đấu, bảng xếp hạng và livestream các giải bóng đá phong trào tại Đà Nẵng.">
+  <link rel="icon" href="/assets/img/4s-mark.webp">
+  <link rel="preload" href="/assets/fonts/BarlowCondensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body data-route="schedule">
-<main class="media-v2" id="home">
-  <header class="v2-header">
-    <div class="v2-shell v2-nav">
-      <a class="v2-brand" href="/">
-        <img src="/assets/img/4smedia-logo.png" alt="" width="43" height="43">
-        <span>4S <strong>MEDIA</strong><small>FOOTBALL &amp; SPORTS MEDIA</small></span>
-      </a>
-      <nav aria-label="Menu chính" class="v2-links">
-        <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>Trang chủ</a>
-        <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg>Giải đấu</a>
-        <a aria-current="location" href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Lịch thi đấu</a>
-        <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"/></svg>Bảng xếp hạng</a>
-        <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"/></svg>Truyền thông</a>
-      </nav>
-      <div class="v2-nav-actions">
-        <button class="v2-search-toggle" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Tìm giải đấu, đội bóng…</span></button>
-        <button class="v2-login">Đăng nhập</button>
-        <button class="v2-menu" aria-label="Mở menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      </div>
-    </div>
-  </header>
-
-  <section class="v2-hero">
-    <div class="v2-shell v2-hero-inner">
-      <div>
-        <span>NỀN TẢNG BÓNG ĐÁ PHONG TRÀO</span>
-        <h1>Nơi đam mê<br>được tỏa sáng</h1>
-        <p>Kết nối giải đấu – Đội bóng – Người hâm mộ</p>
-        <div class="v2-hero-actions">
-          <a class="v2-button gold" href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg>Khám phá giải đấu</a>
-          <a class="v2-button outline" href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Lịch thi đấu hôm nay</a>
-        </div>
-      </div>
-      <img class="v2-hero-logo" src="/assets/img/4smedia-logo.png" width="220" height="220" alt="4S Media">
-    </div>
-  </section>
-
-  <div class="v2-shell v2-content">
-    <div class="v2-grid">
-      <section class="v2-broadcast v2-panel" aria-label="Thông tin giải đấu">
-        <div class="v2-broadcast-art">
-          <a aria-label="Xem giải GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT" href="/giai-dau/17"><img alt="" src="/assets/img/tournaments/17-cover.webp"></a>
-        </div>
-        <div class="v2-broadcast-copy">
-          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg>Thông tin giải đấu</h2>
-          <p><strong>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</strong></p>
-          <p>28/11/2026 – 05/12/2026 · Tuyên Sơn</p>
-          <a class="v2-button outline" href="/giai-dau/17">Xem chi tiết giải →</a>
-        </div>
-      </section>
-
-      <section class="v2-panel v2-today" id="schedule">
-        <header>
-          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Lịch thi đấu hôm nay</h2>
-          <a aria-expanded="true" href="/">Thu gọn ↑</a>
-        </header>
-        <p class="v2-empty">Hôm nay không có trận đấu.</p>
-        <p class="v2-upcoming-label">Trận sắp diễn ra</p>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/194">
-          <div class="v2-fixture-time"><b>18:30</b><small>02/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/97.jpg"><b>CEO FRIENDS</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/98.jpg"><b>VIỆT HÙNG FC</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 1 · Bảng A · Lượt 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/195">
-          <div class="v2-fixture-time"><b>18:30</b><small>02/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/99.jpg"><b>CEO ĐÀ NẴNG</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/100.jpg"><b>SAO VÀNG FC</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 1 · Bảng A · Lượt 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/200">
-          <div class="v2-fixture-time"><b>19:30</b><small>02/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/101.jpg"><b>EAI FC</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/102.jpg"><b>VĨNH KIẾN HOUSE</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 1 · Bảng B · Lượt 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/201">
-          <div class="v2-fixture-time"><b>19:30</b><small>02/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/103.jpg"><b>HỘI DN  P.AN KHÊ</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/104.jpg"><b>CEO BC &amp; FRIENDS UNTED</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 1 · Bảng B · Lượt 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/202">
-          <div class="v2-fixture-time"><b>18:30</b><small>04/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Nh</i><b>Nhất bảng A</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Nh</i><b>Nhì bảng B</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 2 · Bán kết Serie A1</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/206">
-          <div class="v2-fixture-time"><b>18:30</b><small>04/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Hạ</i><b>Hạng 3 bảng A</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Hạ</i><b>Hạng 4 bảng B</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 2 · Bán kết Serie B1</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/203">
-          <div class="v2-fixture-time"><b>19:30</b><small>04/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Nh</i><b>Nhất bảng B</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Nh</i><b>Nhì bảng A</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 2 · Bán kết Serie A2</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/207">
-          <div class="v2-fixture-time"><b>19:30</b><small>04/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Hạ</i><b>Hạng 3 bảng B</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Hạ</i><b>Hạng 4 bảng A</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 2 · Bán kết Serie B2</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/208">
-          <div class="v2-fixture-time"><b>15:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Th</i><b>Thua Bán kết Serie B1</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Th</i><b>Thua Bán kết Serie B2</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 3 · Tranh hạng Ba Serie B</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/209">
-          <div class="v2-fixture-time"><b>15:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Th</i><b>Thắng Bán kết Serie B1</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Th</i><b>Thắng Bán kết Serie B2</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 3 · Chung kết Serie B</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/204">
-          <div class="v2-fixture-time"><b>16:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Th</i><b>Thua Bán kết Serie A1</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Th</i><b>Thua Bán kết Serie A2</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 3 · Tranh hạng Ba Serie A</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/17/tran-dau/205">
-          <div class="v2-fixture-time"><b>16:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><i style="background:#1b4258">Th</i><b>Thắng Bán kết Serie A1</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><i style="background:#823029">Th</i><b>Thắng Bán kết Serie A2</b></span>
-            </div>
-            <small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT · Giai đoạn 3 · Chung kết Serie A</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/216">
-          <div class="v2-fixture-time"><b>18:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/217">
-          <div class="v2-fixture-time"><b>18:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/218">
-          <div class="v2-fixture-time"><b>19:30</b><small>05/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 3</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/219">
-          <div class="v2-fixture-time"><b>19:30</b><small>08/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 4</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/220">
-          <div class="v2-fixture-time"><b>19:30</b><small>08/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 4</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/221">
-          <div class="v2-fixture-time"><b>20:30</b><small>08/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 4</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/222">
-          <div class="v2-fixture-time"><b>18:30</b><small>11/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 5</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/223">
-          <div class="v2-fixture-time"><b>18:30</b><small>11/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 5</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/224">
-          <div class="v2-fixture-time"><b>19:30</b><small>11/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 5</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/225">
-          <div class="v2-fixture-time"><b>19:30</b><small>16/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 6</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/226">
-          <div class="v2-fixture-time"><b>19:30</b><small>16/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 6</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/227">
-          <div class="v2-fixture-time"><b>20:30</b><small>16/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 6</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/228">
-          <div class="v2-fixture-time"><b>17:30</b><small>19/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 7</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/229">
-          <div class="v2-fixture-time"><b>18:30</b><small>19/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 7</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-        <a class="v2-fixture" href="/giai-dau/18/tran-dau/230">
-          <div class="v2-fixture-time"><b>18:30</b><small>19/12/2026</small></div>
-          <div class="v2-fixture-content">
-            <div class="v2-scoreline">
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span>
-              <strong>VS</strong>
-              <span class="v2-team"><img alt="" width="30" height="30" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span>
-            </div>
-            <small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026 · League · Vòng 7</small>
-            <small>Sắp diễn ra</small>
-          </div>
-        </a>
-      </section>
-    </div>
-
-    <section class="v2-leagues" id="leagues">
-      <header>
-        <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg>Các giải đấu nổi bật</h2>
-        <a aria-expanded="false" href="/giai-dau">Xem tất cả →</a>
-      </header>
-      <div class="v2-league-track">
-        <a class="v2-league" href="/giai-dau/17">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/17-cover.webp">
-          <div class="v2-card-copy">
-            <img alt="" width="34" height="34" loading="lazy" src="/assets/img/tournaments/17-logo.webp">
-            <strong>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</strong>
-            <small>28/11/2026 – 05/12/2026</small>
-            <span class="v2-status active">Đang thi đấu</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/18">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/18-cover.webp">
-          <div class="v2-card-copy">
-            <img alt="" width="34" height="34" loading="lazy" src="/assets/img/tournaments/18-logo.webp">
-            <strong>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</strong>
-            <small>28/11/2026 – 19/12/2026</small>
-            <span class="v2-status active">Đang thi đấu</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/16">
-          <div class="v2-card-copy">
-            <strong>Giải Bóng Đá Cựu Năng Khiếu SHB Đà Nẵng</strong>
-            <small>07/11/2026 – 07/11/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/13">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/13-cover.jpg">
-          <div class="v2-card-copy">
-            <strong>Giải Bóng Đá Các CLB S11 Tranh Cup Shop Nga Anh Nguyễn</strong>
-            <small>21/10/2026 – 25/10/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/14">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/14-cover.jpg">
-          <div class="v2-card-copy">
-            <strong>Giải bóng đá S7 tranh cup Bảo Phương Yến lần I năm 2026</strong>
-            <small>09/10/2026 – 24/10/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/15">
-          <div class="v2-card-copy">
-            <strong>GIẢI VÔ ĐỊCH MOBILE APP LEAGUE  - SEASON 3 NĂM 2026</strong>
-            <small>09/10/2026 – 17/10/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/12">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/12-cover.webp">
-          <div class="v2-card-copy">
-            <strong>Giải Bóng Đá O40 Phường An Thắng</strong>
-            <small>25/09/2026 – 06/10/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-        <a class="v2-league" href="/giai-dau/10">
-          <img class="v2-cover" alt="" loading="lazy" src="/assets/img/tournaments/10-cover.webp">
-          <div class="v2-card-copy">
-            <img alt="" width="34" height="34" loading="lazy" src="/assets/img/tournaments/10-logo.jpg">
-            <strong>GIẢI BÓNG ĐÁ LIÊN TRƯỜNG THPT NK 2000 - 2003</strong>
-            <small>13/09/2026 – 03/10/2026</small>
-            <span class="v2-status finished">Đã kết thúc</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <div class="v2-bottom">
-      <section class="v2-panel v2-ranking" id="ranking">
-        <header>
-          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"/></svg>Bảng xếp hạng</h2>
-        </header>
-        <p>Chọn giải đấu để xem bảng xếp hạng chính thức.</p>
-        <div>
-          <a href="/giai-dau/17/bang-xep-hang">GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT<span>→</span></a>
-          <a href="/giai-dau/18/bang-xep-hang">ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026<span>→</span></a>
-          <a href="/giai-dau/16/bang-xep-hang">Giải Bóng Đá Cựu Năng Khiếu SHB Đà Nẵng<span>→</span></a>
-          <a href="/giai-dau/13/bang-xep-hang">Giải Bóng Đá Các CLB S11 Tranh Cup Shop Nga Anh Nguyễn<span>→</span></a>
-          <a href="/giai-dau/14/bang-xep-hang">Giải bóng đá S7 tranh cup Bảo Phương Yến lần I năm 2026<span>→</span></a>
-          <a href="/giai-dau/15/bang-xep-hang">GIẢI VÔ ĐỊCH MOBILE APP LEAGUE  - SEASON 3 NĂM 2026<span>→</span></a>
-          <a href="/giai-dau/12/bang-xep-hang">Giải Bóng Đá O40 Phường An Thắng<span>→</span></a>
-          <a href="/giai-dau/10/bang-xep-hang">GIẢI BÓNG ĐÁ LIÊN TRƯỜNG THPT NK 2000 - 2003<span>→</span></a>
-          <a href="/giai-dau/11/bang-xep-hang">GIẢI BÓNG ĐÁ DOANH NHÂN CEO 05.AM TRANH CUP FLASH DESIGN<span>→</span></a>
-          <a href="/giai-dau/6/bang-xep-hang">Ký Ức Điện Nam Tranh Cup Cafe 1987<span>→</span></a>
-        </div>
-      </section>
-
-      <section class="v2-panel v2-services" id="media">
-        <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"/></svg>Dịch vụ của <strong>4S Media</strong></h2>
-        <ul>
-          <li>Livestream bóng đá và sự kiện</li>
-          <li>Chụp hình thể thao</li>
-          <li>Quay và dựng highlight</li>
-          <li>Bình luận viên – MC sự kiện</li>
-          <li>Thiết kế truyền thông giải đấu</li>
-          <li>Tổ chức và vận hành giải đấu</li>
-        </ul>
-        <a class="v2-button gold" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ hợp tác →</a>
-      </section>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<header class="v2-header">
+  <div class="v2-shell v2-nav">
+    <a class="v2-brand" href="/" aria-label="4S Media — Trang chủ">
+      <img src="/assets/img/4s-mark.webp" alt="" width="36" height="36">
+      <span><b>4S</b> <strong>MEDIA</strong></span>
+    </a>
+    <nav aria-label="Menu chính" class="v2-links">
+      <a href="/">Trang chủ</a>
+      <a href="/giai-dau">Giải đấu</a>
+      <a href="/lich-thi-dau" aria-current="page">Lịch thi đấu</a>
+      <a href="/bang-xep-hang">Bảng xếp hạng</a>
+      <a href="/truyen-thong">Truyền thông</a>
+    </nav>
+    <div class="v2-nav-actions">
+      <button class="v2-search-toggle" type="button" aria-expanded="false" aria-label="Tìm giải đấu, đội bóng"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"></svg><span>Tìm giải, đội bóng</span></button>
+      <button class="v2-login" type="button">Đăng nhập</button>
+      <button class="v2-menu" type="button" aria-label="Mở menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></svg></button>
     </div>
   </div>
-
-  <footer class="v2-shell v2-footer">
-    <a href="/cau-lac-bo">Câu lạc bộ</a>
-    <span>© 2026 4S Media</span>
-    <span>Đà Nẵng · Việt Nam</span>
-  </footer>
-
-  <nav class="v2-mobile-nav" aria-label="Điều hướng nhanh">
-    <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg><span>Trang chủ</span></a>
-    <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg><span>Giải đấu</span></a>
-    <a aria-current="location" href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Lịch thi đấu</span></a>
-    <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"/></svg><span>BXH</span></a>
-    <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"/></svg><span>Truyền thông</span></a>
-  </nav>
+</header>
+<main id="main" class="hx">
+  <section class="hx-today" id="schedule" aria-labelledby="hx-today-title">
+    <div class="v2-shell hx-today-grid">
+      <div class="hx-today-main">
+        <header class="hx-head">
+          <h1 id="hx-today-title">Hôm nay có <em>4</em> trận</h1>
+          <p class="hx-date">Thứ Tư · 02/12/2026</p>
+          <a class="hx-more" href="/" aria-expanded="true">Thu gọn</a>
+        </header>
+        <div class="hx-days">
+          <section class="hx-day" aria-label="Hôm nay · Thứ Tư · 02/12/2026">
+            <h2 class="hx-band">Hôm nay · Thứ Tư · 02/12/2026<span>4 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/194">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/97.jpg"><b>CEO FRIENDS</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/98.jpg"><b>VIỆT HÙNG FC</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 1 · Bảng A · Lượt 3</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/195">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6D</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/99.jpg"><b>CEO ĐÀ NẴNG</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/100.jpg"><b>SAO VÀNG FC</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 1 · Bảng A · Lượt 3</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/200">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/101.jpg"><b>EAI FC</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/102.jpg"><b>VĨNH KIẾN HOUSE</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 1 · Bảng B · Lượt 3</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/201">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6D</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/103.jpg"><b>HỘI DN  P.AN KHÊ</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/104.jpg"><b>CEO BC &amp; FRIENDS UNTED</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 1 · Bảng B · Lượt 3</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Sáu · 04/12/2026">
+            <h2 class="hx-band">Thứ Sáu · 04/12/2026<span>4 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/202">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Nh</i><b>Nhất bảng A</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Nh</i><b>Nhì bảng B</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 2 · Bán kết Serie A1</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/206">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6D</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Hạ</i><b>Hạng 3 bảng A</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Hạ</i><b>Hạng 4 bảng B</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 2 · Bán kết Serie B1</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/203">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Nh</i><b>Nhất bảng B</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Nh</i><b>Nhì bảng A</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 2 · Bán kết Serie A2</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/207">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6D</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Hạ</i><b>Hạng 3 bảng B</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Hạ</i><b>Hạng 4 bảng A</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 2 · Bán kết Serie B2</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Bảy · 05/12/2026">
+            <h2 class="hx-band">Thứ Bảy · 05/12/2026<span>7 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/208">
+            <span class="hx-fx-time"><b>15:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Th</i><b>Thua Bán kết Serie B1</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Th</i><b>Thua Bán kết Serie B2</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 3 · Tranh hạng Ba Serie B</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/209">
+            <span class="hx-fx-time"><b>15:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Th</i><b>Thắng Bán kết Serie B1</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Th</i><b>Thắng Bán kết Serie B2</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 3 · Chung kết Serie B</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/204">
+            <span class="hx-fx-time"><b>16:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Th</i><b>Thua Bán kết Serie A1</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Th</i><b>Thua Bán kết Serie A2</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 3 · Tranh hạng Ba Serie A</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/17/tran-dau/205">
+            <span class="hx-fx-time"><b>16:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><i class="hx-badge" style="--c:#1b4258;color:#fff" aria-hidden="true">Th</i><b>Thắng Bán kết Serie A1</b></span><span class="hx-fx-team"><i class="hx-badge" style="--c:#823029;color:#fff" aria-hidden="true">Th</i><b>Thắng Bán kết Serie A2</b></span></span>
+            <span class="hx-fx-meta"><small>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</small><small>Giai đoạn 3 · Chung kết Serie A</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/216">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 3</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/217">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6B</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 3</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/218">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 3</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Ba · 08/12/2026">
+            <h2 class="hx-band">Thứ Ba · 08/12/2026<span>3 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/219">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 4</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/220">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6B</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 4</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/221">
+            <span class="hx-fx-time"><b>20:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 4</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Sáu · 11/12/2026">
+            <h2 class="hx-band">Thứ Sáu · 11/12/2026<span>3 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/222">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 5</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/223">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6B</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 5</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/224">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 5</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Tư · 16/12/2026">
+            <h2 class="hx-band">Thứ Tư · 16/12/2026<span>3 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/225">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 6</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/226">
+            <span class="hx-fx-time"><b>19:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/105.webp"><b>MCFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 6</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/227">
+            <span class="hx-fx-time"><b>20:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 6</small></span>
+          </a></li>
+            </ol>
+          </section>
+          <section class="hx-day" aria-label="Thứ Bảy · 19/12/2026">
+            <h2 class="hx-band">Thứ Bảy · 19/12/2026<span>3 trận</span></h2>
+            <ol class="hx-fixtures">
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/228">
+            <span class="hx-fx-time"><b>17:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/108.webp"><b>LFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/111.webp"><b>AFC ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 7</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/229">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6A</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/106.webp"><b>CFC ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/110.webp"><b>MAN RED</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 7</small></span>
+          </a></li>
+          <li><a class="hx-fx" href="/giai-dau/18/tran-dau/230">
+            <span class="hx-fx-time"><b>18:30</b><small>Sân 6C</small></span>
+            <span class="hx-fx-teams"><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/107.webp"><b>FCB ĐN</b></span><span class="hx-fx-team"><img class="hx-badge" alt="" width="28" height="28" loading="lazy" src="/assets/img/teams/109.webp"><b>MUSVN ĐN</b></span></span>
+            <span class="hx-fx-meta"><small>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</small><small>League · Vòng 7</small></span>
+          </a></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+      <aside class="hx-running" aria-labelledby="hx-running-title">
+        <h2 id="hx-running-title">Giải đang diễn ra</h2>
+        <ol>
+          <li><a href="/giai-dau/17">
+            <img src="/assets/img/tournaments/17-logo.webp" alt="" width="40" height="40" loading="lazy">
+            <span><b>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</b><small>28/11 – 05/12/2026 · Tuyên Sơn</small></span>
+            <span class="hx-progress" aria-label="Đã đá 8/20 trận"><span style="--p:40%"></span><small>8/20 trận</small></span>
+          </a></li>
+          <li><a href="/giai-dau/18">
+            <img src="/assets/img/tournaments/18-logo.webp" alt="" width="40" height="40" loading="lazy">
+            <span><b>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</b><small>28/11 – 19/12/2026 · Tuyên Sơn</small></span>
+            <span class="hx-progress" aria-label="Đã đá 3/21 trận"><span style="--p:14%"></span><small>3/21 trận</small></span>
+          </a></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <section class="hx-section hx-leagues" id="leagues" aria-labelledby="hx-leagues-title">
+    <div class="v2-shell">
+      <header class="hx-section-head">
+        <h2 id="hx-leagues-title">Giải đấu</h2>
+        <a class="hx-more" href="/giai-dau" aria-expanded="false">Tất cả 10 giải <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a>
+      </header>
+      <ul class="hx-league-grid">
+        <li><a class="hx-league active" href="/giai-dau/17">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/17-cover.webp"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip on">Đang diễn ra</span>
+            <b>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</b>
+            <small>28/11/2026 – 05/12/2026 · 8 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league active" href="/giai-dau/18">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/18-cover.webp"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip on">Đang diễn ra</span>
+            <b>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</b>
+            <small>28/11/2026 – 19/12/2026 · 7 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/16">
+          <span class="hx-league-art"><span class="hx-league-fill" aria-hidden="true"><b>Giải Bóng Đá Cựu Năng Khiếu SHB Đà Nẵng</b></span></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>Giải Bóng Đá Cựu Năng Khiếu SHB Đà Nẵng</b>
+            <small>07/11/2026 – 07/11/2026 · 6 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/13">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/13-cover.jpg"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>Giải Bóng Đá Các CLB S11 Tranh Cup Shop Nga Anh Nguyễn</b>
+            <small>21/10/2026 – 25/10/2026 · 6 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/14">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/14-cover.jpg"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>Giải bóng đá S7 tranh cup Bảo Phương Yến lần I năm 2026</b>
+            <small>09/10/2026 – 24/10/2026 · 12 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/15">
+          <span class="hx-league-art"><span class="hx-league-fill" aria-hidden="true"><b>GIẢI VÔ ĐỊCH MOBILE APP LEAGUE  - SEASON 3 NĂM 2026</b></span></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>GIẢI VÔ ĐỊCH MOBILE APP LEAGUE  - SEASON 3 NĂM 2026</b>
+            <small>09/10/2026 – 17/10/2026 · 5 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/12">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/12-cover.webp"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>Giải Bóng Đá O40 Phường An Thắng</b>
+            <small>25/09/2026 – 06/10/2026 · 13 đội</small>
+          </span>
+        </a></li>
+        <li><a class="hx-league finished" href="/giai-dau/10">
+          <span class="hx-league-art"><img alt="" loading="lazy" src="/assets/img/tournaments/10-cover.webp"></span>
+          <span class="hx-league-copy">
+            <span class="hx-chip ">Đã kết thúc</span>
+            <b>GIẢI BÓNG ĐÁ LIÊN TRƯỜNG THPT NK 2000 - 2003</b>
+            <small>13/09/2026 – 03/10/2026 · 7 đội</small>
+          </span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="hx-section hx-ranking" id="ranking" aria-labelledby="hx-ranking-title">
+    <div class="v2-shell hx-split">
+      <header class="hx-section-head">
+        <h2 id="hx-ranking-title">Bảng xếp hạng</h2>
+        <p>Chọn giải để xem bảng xếp hạng chính thức, cập nhật sau mỗi trận.</p>
+      </header>
+      <ol class="hx-rows">
+        <li><a href="/giai-dau/17/bang-xep-hang"><img src="/assets/img/tournaments/17-logo.webp" alt="" width="32" height="32" loading="lazy"><b>GIẢI BÓNG ĐÁ S7 CEO DOANH NGHIỆP ĐÀ NẴNG CHAMPIONS CUP – LẦN I NĂM 2026, TRANH CUP THƯƠNG THIÊN PHÁT</b><small>Đang diễn ra</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/18/bang-xep-hang"><img src="/assets/img/tournaments/18-logo.webp" alt="" width="32" height="32" loading="lazy"><b>ĐÀ NẴNG FAN LEAGUE MÙA XI DFL S11 - NĂM 2026</b><small>Đang diễn ra</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/16/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>Giải Bóng Đá Cựu Năng Khiếu SHB Đà Nẵng</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/13/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>Giải Bóng Đá Các CLB S11 Tranh Cup Shop Nga Anh Nguyễn</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/14/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>Giải bóng đá S7 tranh cup Bảo Phương Yến lần I năm 2026</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/15/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>GIẢI VÔ ĐỊCH MOBILE APP LEAGUE  - SEASON 3 NĂM 2026</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/12/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>Giải Bóng Đá O40 Phường An Thắng</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/10/bang-xep-hang"><img src="/assets/img/tournaments/10-logo.jpg" alt="" width="32" height="32" loading="lazy"><b>GIẢI BÓNG ĐÁ LIÊN TRƯỜNG THPT NK 2000 - 2003</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/11/bang-xep-hang"><img src="/assets/img/tournaments/11-logo.jpg" alt="" width="32" height="32" loading="lazy"><b>GIẢI BÓNG ĐÁ DOANH NHÂN CEO 05.AM TRANH CUP FLASH DESIGN</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+        <li><a href="/giai-dau/6/bang-xep-hang"><span class="hx-noart" aria-hidden="true"></span><b>Ký Ức Điện Nam Tranh Cup Cafe 1987</b><small>Đã kết thúc</small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="hx-section hx-media" id="media" aria-labelledby="hx-media-title">
+    <div class="v2-shell hx-media-grid">
+      <figure class="hx-media-photo">
+        <img src="/assets/img/v2-stadium.webp" alt="Sân bóng đá phong trào lên đèn buổi tối" loading="lazy" width="1200" height="800">
+      </figure>
+      <div class="hx-media-copy">
+        <h2 id="hx-media-title">Trọn vẹn từng khoảnh khắc trên sân của bạn</h2>
+        <p>4S Media lo phần hình ảnh và dữ liệu để ban tổ chức tập trung vào trận đấu.</p>
+        <ol class="hx-services">
+          <li><b>Livestream bóng đá và sự kiện</b><small>Nhiều góc máy, đồ họa tỉ số trực tiếp, phát lên YouTube và Facebook.</small></li>
+          <li><b>Chụp hình thể thao</b><small>Ảnh trận đấu, ảnh đội, ảnh trao giải giao trong ngày.</small></li>
+          <li><b>Quay và dựng highlight</b><small>Bàn thắng, khoảnh khắc đẹp, video tổng kết giải.</small></li>
+          <li><b>Bình luận viên, MC sự kiện</b><small>Bình luận trực tiếp, dẫn lễ khai mạc và bế mạc.</small></li>
+          <li><b>Thiết kế truyền thông giải đấu</b><small>Poster, lịch thi đấu, thẻ cầu thủ, backdrop.</small></li>
+          <li><b>Tổ chức và vận hành giải đấu</b><small>Lập lịch, trọng tài, bảng xếp hạng và hồ sơ đội.</small></li>
+        </ol>
+        <a class="hx-cta" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ hợp tác qua Zalo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></svg></a>
+      </div>
+    </div>
+  </section>
 </main>
-
+<footer class="v2-footer">
+  <div class="v2-shell v2-footer-inner">
+    <div class="v2-footer-brand">
+      <img src="/assets/img/4smedia-logo.webp" alt="4S Media — Trọn vẹn từng khoảnh khắc" width="120" height="120" loading="lazy">
+      <p>Livestream, hình ảnh và dữ liệu cho bóng đá phong trào Đà Nẵng.</p>
+    </div>
+    <nav class="v2-footer-links" aria-label="Liên kết cuối trang">
+      <a href="/giai-dau">Giải đấu</a>
+      <a href="/lich-thi-dau">Lịch thi đấu</a>
+      <a href="/bang-xep-hang">Bảng xếp hạng</a>
+      <a href="/cau-lac-bo">Câu lạc bộ</a>
+      <a href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ Zalo 0905 056 188</a>
+    </nav>
+    <p class="v2-footer-meta"><span>© 2026 4S Media</span><span>Đà Nẵng · Việt Nam</span></p>
+  </div>
+</footer>
+<nav class="v2-mobile-nav" aria-label="Điều hướng nhanh">
+  <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"></svg><span>Trang chủ</span></a>
+  <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"></svg><span>Giải đấu</span></a>
+  <a href="/lich-thi-dau" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"></svg><span>Lịch</span></a>
+  <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"></svg><span>BXH</span></a>
+  <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"></svg><span>Truyền thông</span></a>
+</nav>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>

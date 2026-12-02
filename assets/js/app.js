@@ -12,7 +12,7 @@ setImages(img);
 
 const parse = path => {
   const [, , , a, b] = path.replace(/\/+$/, '').split('/');
-  const st = { tab: 'Lịch thi đấu' };
+  const st = { tab: 'Lịch thi đấu', matchId: null, teamId: null, playerId: null };
   if (a === 'tran-dau') st.matchId = Number(b);
   else if (a === 'doi-bong' && b) Object.assign(st, { tab: 'Đội bóng', teamId: Number(b) });
   else if (a === 'cau-thu') Object.assign(st, { tab: 'Đội bóng', playerId: Number(b) });
@@ -71,6 +71,9 @@ root.addEventListener('click', e => {
 
 root.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-match][role=button]')) { e.preventDefault(); go(url(id, null, 'tran-dau', e.target.dataset.match)); }
+});
+
+document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (st.matchId || st.scorer)) st.scorer ? set({ scorer: null }) : go(url(id, 'Lịch thi đấu'));
 });
 

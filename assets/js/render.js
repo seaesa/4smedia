@@ -24,7 +24,7 @@ const IMG = {};
 export const setImages = m => Object.assign(IMG, m);
 export const img = u => IMG[u] || u;
 
-export const BRAND = { name: '4S Media', logo: '/assets/img/4smedia-logo.png', first: '4S ', strong: 'MEDIA', tag: 'FOOTBALL & SPORTS MEDIA' };
+export const BRAND = { name: '4S Media', logo: '/assets/img/4s-mark.webp', full: '/assets/img/4smedia-logo.webp', first: '4S ', strong: 'MEDIA', tag: 'Trọn vẹn từng khoảnh khắc' };
 
 // ---------- icons ----------
 const ICON = {
@@ -40,10 +40,13 @@ const ICON = {
   search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
   account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 8a8 6 0 0 1 16 0',
   menu: 'M3 6h18M3 12h18M3 18h18',
+  close: 'M6 6l12 12M18 6 6 18',
+  back: 'M15 5l-7 7 7 7',
+  arrow: 'M5 12h14m-6-6 6 6-6 6',
+  ball: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 8V3.5m3.5 7 4.8-1.6m-6.1 5.6 2.7 4m-7.1-4-2.7 4m1.4-7.6L3.7 8.9',
   pin: 'M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 };
 export const icon = name => H('svg', { 'aria-hidden': 'true', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.75', strokeLinecap: 'round', strokeLinejoin: 'round' }, H('path', { d: ICON[name] || ICON['Thông tin giải đấu'] }));
-const TROPHY = raw('<svg class="op-trophy" aria-hidden="true" viewBox="0 0 260 235"><defs><linearGradient id="op-gold"><stop stop-color="#7d4b12"></stop><stop offset=".21" stop-color="#ffcf58"></stop><stop offset=".34" stop-color="#fff4a9"></stop><stop offset=".53" stop-color="#a97120"></stop><stop offset=".76" stop-color="#ffdb66"></stop><stop offset="1" stop-color="#825116"></stop></linearGradient><linearGradient id="op-base" x2="0" y2="1"><stop stop-color="#5b7491"></stop><stop offset=".25" stop-color="#1a3048"></stop><stop offset="1" stop-color="#060d19"></stop></linearGradient><radialGradient id="op-glow"><stop stop-color="#ffd66b" stop-opacity=".35"></stop><stop offset="1" stop-color="#ffd66b" stop-opacity="0"></stop></radialGradient></defs><ellipse cx="133" cy="126" rx="127" ry="104" fill="url(#op-glow)"></ellipse><path d="M75 46C37 19 25 44 43 82c12 23 26 37 51 45m89-81c38-27 50-2 32 36-12 23-26 37-51 45" fill="none" stroke="url(#op-gold)" stroke-width="9"></path><path d="M68 34Q130 21 192 34c-4 62-22 99-54 111v29l24 16H98l24-16v-29C90 133 72 96 68 34Z" fill="url(#op-gold)" stroke="#ffe395" stroke-width="2"></path><ellipse cx="130" cy="34" rx="62" ry="10" fill="#844d13" stroke="#ffe395" stroke-width="3"></ellipse><path d="M84 49q6 63 38 83" fill="none" stroke="#fff1b2" stroke-width="3" opacity=".65"></path><path d="M99 188h62l12 12v20H87v-20Z" fill="url(#op-base)" stroke="#73859b"></path><path d="M81 218h98v10H81z" fill="url(#op-gold)"></path><path d="m204 22 3 13 13 3-13 3-3 13-3-13-13-3 13-3z" fill="#fff3c2"></path></svg>');
 
 // ---------- routes ----------
 export const TAB_SLUG = { 'Lịch thi đấu': 'lich-thi-dau', 'Bảng xếp hạng': 'bang-xep-hang', 'Vua phá lưới': 'vua-pha-luoi', 'Thẻ phạt': 'the-phat', 'Sơ đồ thi đấu': 'so-do-thi-dau', 'Đội bóng': 'doi-bong', 'Thông tin giải đấu': 'thong-tin' };
@@ -93,9 +96,17 @@ const findPlayer = (players, s) => {
 };
 export const fold = e => e.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').trim();
 const tierSort = list => { const t = { diamond: 0, gold: 1, silver: 2, bronze: 3, companion: 4 }; return [...list].sort((a, b) => (t[a.tier] ?? 4) - (t[b.tier] ?? 4) || a.sortOrder - b.sortOrder || a.id - b.id); };
+const lum = c => { const n = parseInt(c, 16); return [n >> 16, n >> 8 & 255, n & 255].map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, k) => a + v * [.2126, .7152, .0722][k], 0); };
+// Team colours come from data; darken mid-tones until white initials reach 4.5:1, keep light colours with dark ink.
+export const badgeTone = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return { background: c || '#24533f', color: '#fff' }; const L = lum(m[1]); if ((L + .05) / .0556 >= 4.6) return { background: '#' + m[1], color: '#06140d' }; let x = m[1], f = 1; while (1.05 / (lum(x) + .05) < 4.6 && f > .2) { f -= .05; const n = parseInt(m[1], 16); x = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v * f).toString(16).padStart(2, '0')).join(''); } return { background: '#' + x, color: '#fff' }; };
+export const inkOn = c => badgeTone(c).color;
 const partnerOn = (p, tid, page) => p.active && (!p.tournamentIds?.length || p.tournamentIds.includes(tid)) && (!p.pages || p.pages.includes(page));
 
 // ---------- model: everything derived from the API payload ----------
+// Same rule as the home page: finished when flagged, all matches done or past the end date; otherwise by start date.
+const T_STATE = { active: 'Đang diễn ra', upcoming: 'Sắp diễn ra', finished: 'Đã kết thúc' };
+const todayVN = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+const tState = (V, ms) => { const t = todayVN(); return V.status === 'Đã kết thúc' || (ms.length && ms.every(m => m.status === 'Đã kết thúc')) || (V.endDate && V.endDate < t) ? 'finished' : V.startDate && V.startDate > t ? 'upcoming' : 'active'; };
 export function model(D, S, st) {
   const V = D.tournament, teams = D.teams || [], players = D.players || [], matches = D.matches || [], events = D.events || [];
   const stage1 = matches.filter(m => V.format === 'league' || V.format === 'round_robin' ? /^League · Vòng \d+$/i.test(m.round) : m.round.includes('Giai đoạn 1'));
@@ -184,7 +195,7 @@ const teamName = (M, id, label) => h('b', null, H('span', null, M.tname(id, labe
 export const teamBadge = (M, id) => {
   const t = M.team(id);
   return t?.logoKey ? h('img', { className: 'team-logo', src: img(`/api/team-logo/${id}`), alt: `Logo ${t.name}`, loading: 'lazy' })
-    : h('i', { style: { background: t?.color || '#526071' } }, (t?.shortName || t?.name || '—').slice(0, 2).toUpperCase());
+    : h('i', { style: badgeTone(t?.color || '#526071') }, (t?.shortName || t?.name || '—').slice(0, 2).toUpperCase());
 };
 
 function infoPanel(M) {
@@ -201,7 +212,7 @@ function topScorers(M) {
   const top = M.scorers.filter(s => s.goals > 0).sort((a, b) => b.goals - a.goals).slice(0, 3);
   if (!top.length) return '';
   return h('section', { className: 'op-panel op-scorers' },
-    H('header', null, H('h2', null, icon('Vua phá lưới'), ' Vua phá lưới'), H('button', { 'data-tab-go': 'Vua phá lưới' }, 'Xem đầy đủ →')),
+    H('header', null, H('h2', null, icon('Vua phá lưới'), ' Vua phá lưới'), H('button', { 'data-tab-go': 'Vua phá lưới' }, 'Xem đầy đủ', icon('arrow'))),
     top.map((s, i) => H('button', { className: 'op-leader', 'data-scorer': scorerKey(s) }, H('span', null, i + 1),
       raw(s.photoKey && s.playerId ? h('img', { src: img(`/api/player-photo/${s.playerId}`), loading: 'lazy', alt: '' }) : teamBadge(M, s.teamId)),
       H('span', null, H('b', null, s.name), H('small', null, M.tname(s.teamId))), H('strong', null, s.goals, ' bàn'))));
@@ -216,8 +227,8 @@ function schedulePanel(M) {
       H('div', { className: 'home' }, raw(teamName(M, m.homeTeamId, m.homeLabel)), raw(teamBadge(M, m.homeTeamId))),
       H('strong', { className: 'match-score-main' }, H('span', null, m.homeScore === null ? 'VS' : `${m.homeScore} – ${m.awayScore}`), m.homePenalty !== null && H('small', null, 'Luân lưu ', m.homePenalty, ' – ', m.awayPenalty)),
       H('div', { className: 'away' }, raw(teamBadge(M, m.awayTeamId)), raw(teamName(M, m.awayTeamId, m.awayLabel))),
-      m.youtubeUrl ? H('a', { className: 'op-live', href: m.youtubeUrl, target: '_blank', rel: 'noopener noreferrer' }, '▶ Xem trên YouTube')
-        : m.broadcastType === 'livestream' ? H('span', { className: 'op-live' }, '● LIVESTREAM')
+      m.youtubeUrl ? H('a', { className: 'op-live', href: m.youtubeUrl, target: '_blank', rel: 'noopener noreferrer' }, icon('Truyền thông'), 'Xem trên YouTube')
+        : m.broadcastType === 'livestream' ? H('span', { className: 'op-live' }, 'Livestream')
           : done(m) ? null : H('a', { className: 'op-book', href: 'https://zalo.me/0905056188', target: '_blank', rel: 'noopener noreferrer', title: 'Liên hệ Zalo 0905 056 188 để đặt livestream', 'aria-label': `Đặt livestream trận ${M.tname(m.homeTeamId, m.homeLabel)} gặp ${M.tname(m.awayTeamId, m.awayLabel)} qua Zalo 0905 056 188` }, 'Đặt Livestream')),
     H('span', { className: 'op-pitch' }, m.pitch),
     H('div', { className: 'op-result' }, H('span', { className: `op-status ${done(m) ? 'done' : /Đang|Trực tiếp/i.test(m.status) ? 'live' : ''}` }, m.status),
@@ -266,7 +277,7 @@ function rankingPanel(M) {
 const dataTable = (heads, rows) => h('div', { className: 'data-table-wrap' },
   H('table', null, H('thead', null, H('tr', null, heads.map(x => H('th', null, x)))),
     H('tbody', null, rows.map(r => H('tr', null, r.map((c, i) => H('td', { 'data-label': heads[i] }, c)))))),
-  !rows.length && H('div', { className: 'empty-state' }, H('span', null, '⚽'), H('h3', null, 'Chưa có dữ liệu'), H('p', null, 'Hãy nhấn nút thêm mới để bắt đầu.')));
+  !rows.length && H('div', { className: 'empty-state' }, icon('ball'), H('p', { className: 'empty-title' }, 'Chưa có dữ liệu'), H('p', null, 'Hãy nhấn nút thêm mới để bắt đầu.')));
 
 function scorersTab(M) {
   return dataTable(['#', 'Cầu thủ', 'Số áo', 'Đội bóng', 'Bàn thắng'], M.scorers.filter(s => s.goals).sort((a, b) => b.goals - a.goals).map((s, i) => [i + 1,
@@ -296,7 +307,7 @@ function cardsTab(M) {
       H('td', { className: 'premium-detail' }, H('details', null, H('summary', null, 'Xem chi tiết'), H('ul', null, s.cards.map(c => H('li', null, c.type === 'yellow' ? 'Thẻ vàng' : 'Thẻ đỏ', ' · ', c.round))),
         s.discipline.suspensions.length > 0 && H('p', null, 'Án theo quy tắc tích lũy hiện có: ', s.discipline.suspensions.join(', ')))))))))
     : H('p', { className: 'premium-empty', role: 'status' }, all.length ? 'Không có cầu thủ phù hợp với bộ lọc.' : 'Chưa có dữ liệu thẻ phạt.');
-  return h('section', { className: 'premium-panel' }, H('header', { className: 'premium-heading' }, H('div', null, H('p', null, 'KỶ LUẬT GIẢI ĐẤU'), H('h2', null, 'Thẻ phạt'))),
+  return h('section', { className: 'premium-panel' }, H('header', { className: 'premium-heading' }, H('div', null, H('h2', null, 'Thẻ phạt'))),
     H('dl', { className: 'premium-summary' }, H('div', null, H('dt', null, 'Tổng thẻ vàng'), H('dd', null, cardCount(all.reduce((a, s) => a + s.yellow, 0), 'yellow'))),
       H('div', null, H('dt', null, 'Tổng thẻ đỏ'), H('dd', null, cardCount(all.reduce((a, s) => a + s.red, 0), 'red'))), H('div', null, H('dt', null, 'Cầu thủ nhận thẻ'), H('dd', null, all.length))),
     H('div', { className: 'premium-filters' },
@@ -313,7 +324,7 @@ function teamsTab(M, teamId) {
   const actions = t => H('div', { className: 'premium-team-actions' }, teamId ? H('a', { href: url(M.V.id, 'Đội bóng') }, 'Về danh sách đội') : H('a', { href: url(M.V.id, null, 'doi-bong', t.id) }, 'Xem hồ sơ đội bóng'));
   const ident = t => H('div', { className: 'premium-identity' }, H('div', { className: 'premium-team-logo' }, raw(teamBadge(M, t.id))),
     H('div', null, H('h3', null, t.name), H('p', null, [t.shortName, t.groupName && `Bảng ${t.groupName}`].filter(Boolean).join(' · ') || 'Đội bóng tham dự')));
-  return h('section', { className: 'premium-panel' }, H('header', { className: 'premium-heading' }, H('div', null, H('p', null, 'THÀNH PHẦN THAM DỰ'), H('h2', null, teamId ? 'Thống kê đội bóng' : 'Đội bóng')),
+  return h('section', { className: 'premium-panel' }, H('header', { className: 'premium-heading' }, H('div', null, H('h2', null, teamId ? 'Thống kê đội bóng' : 'Đội bóng')),
     !teamId && H('div', { className: 'premium-view', role: 'group', 'aria-label': 'Chế độ hiển thị' }, [['cards', 'Dạng thẻ'], ['table', 'Dạng bảng']].map(([k, l]) => H('button', { type: 'button', 'aria-pressed': String(view === k), 'data-view': k }, l)))),
     list.length ? view === 'cards' ? H('div', { className: 'premium-grid' }, list.map(t => H('article', { className: 'premium-team-card' }, ident(t),
       H('dl', null, TEAM_STATS.map(([l, k]) => H('div', { className: k === 'points' ? 'premium-points' : '' }, H('dt', null, l), H('dd', null, t[k] ?? '—')))), actions(t))))
@@ -328,7 +339,7 @@ function bracketTab(M) {
   const qf = by(/Tứ kết \d/i), sf = by(/Bán kết \d/i), fin = by(/Chung kết/i).find(m => !/Tranh/i.test(m.round)), third = by(/Tranh hạng/i)[0];
   const side = (m, s) => {
     const id = s === 'home' ? m.homeTeamId : m.awayTeamId, label = s === 'home' ? m.homeLabel : m.awayLabel, t = M.team(id), sc = s === 'home' ? m.homeScore : m.awayScore, pen = s === 'home' ? m.homePenalty : m.awayPenalty;
-    return H('div', { className: 'bracket-team' }, t?.logoKey ? H('img', { src: img(`/api/team-logo/${id}`), alt: '' }) : H('i', { style: { background: t?.color || '#dfe6ea' } }, t?.shortName?.slice(0, 2) || '?'),
+    return H('div', { className: 'bracket-team' }, t?.logoKey ? H('img', { src: img(`/api/team-logo/${id}`), alt: '' }) : H('i', { style: badgeTone(t?.color || '#dfe6ea') }, t?.shortName?.slice(0, 2) || '?'),
       H('b', null, label || M.tname(id)), sc != null && H('strong', null, sc, pen == null ? null : H('small', null, ' (', pen, ')')));
   };
   const match = (m, label) => H('article', { className: 'bracket-match' }, H('span', null, label), m ? [side(m, 'home'), side(m, 'away')] : H('div', { className: 'bracket-wait' }, 'Chưa có lịch'));
@@ -339,7 +350,7 @@ function bracketTab(M) {
       H('section', { className: 'bracket-round' }, H('h3', null, 'CHUNG KẾT'), match(s.find(m => m.round.endsWith(`Chung kết Serie ${x}`)), `Chung kết Serie ${x}`),
         H('h3', null, 'TRANH HẠNG BA'), match(s.find(m => m.round.endsWith(`Tranh hạng Ba Serie ${x}`)), `Tranh hạng Ba Serie ${x}`))));
   }));
-  return h('div', { className: 'bracket-board' }, H('header', null, H('small', null, BRAND.name.toUpperCase()), H('h2', null, M.V.name || 'SƠ ĐỒ VÒNG LOẠI TRỰC TIẾP'), H('p', null, qf.length ? 'TỨ KẾT · BÁN KẾT · CHUNG KẾT' : 'BÁN KẾT · CHUNG KẾT')),
+  return h('div', { className: 'bracket-board' }, H('header', null, H('h2', null, 'Sơ đồ vòng loại trực tiếp'), H('p', null, qf.length ? 'Tứ kết · Bán kết · Chung kết' : 'Bán kết · Chung kết')),
     H('div', { className: 'bracket-tree' }, qf.length > 0 && H('section', { className: 'bracket-round quarter' }, H('h3', null, 'TỨ KẾT'), [0, 1, 2, 3].map(i => match(qf[i], `Tứ kết ${i + 1}`))),
       H('section', { className: 'bracket-round semi' }, H('h3', null, 'BÁN KẾT'), [0, 1].map(i => match(sf[i], `Bán kết ${i + 1}`))),
       H('section', { className: 'bracket-round final' }, H('h3', null, 'CHUNG KẾT'), match(fin, 'Chung kết'), H('h3', { className: 'third-title' }, 'TRANH HẠNG BA'), match(third, 'Tranh hạng Ba'))));
@@ -464,14 +475,14 @@ const strip = items => items.length ? H('section', { className: `partner-strip $
     H('div', { className: 'partner-group' }, items.map(s => sponsorCard(s, false, true))), items.length > 4 && H('div', { className: 'partner-group', 'aria-hidden': 'true' }, items.map(s => sponsorCard(s, false, true, true)))))) : null;
 
 // ---------- modals ----------
-const evIcon = t => t === 'goal' ? H('span', { className: 'public-event-ball', 'aria-label': 'Bàn thắng' }, '⚽') : H('span', { className: `public-event-card ${t === 'red' ? 'red' : 'yellow'}`, 'aria-label': t === 'red' ? 'Thẻ đỏ' : 'Thẻ vàng' });
+const evIcon = t => t === 'goal' ? H('span', { className: 'public-event-ball', 'aria-label': 'Bàn thắng' }, icon('ball')) : H('span', { className: `public-event-card ${t === 'red' ? 'red' : 'yellow'}`, 'aria-label': t === 'red' ? 'Thẻ đỏ' : 'Thẻ vàng' });
 export function matchModal(M, m) {
   const ev = M.events.filter(e => e.matchId === m.id), side = id => {
     const l = ev.filter(e => e.teamId === id).sort((a, b) => (a.minute ?? 999) - (b.minute ?? 999));
     return l.length ? l.map(e => H('li', null, evIcon(e.eventType), H('span', null, H('b', null, e.playerNumber == null ? '' : `Số ${e.playerNumber} · `), isOG(e.playerName) ? 'Phản lưới (OG)' : e.playerName || 'Chưa cập nhật', e.minute != null && H('small', null, e.minute, "'")))) : H('li', { className: 'public-result-empty' }, 'Chưa ghi nhận cầu thủ ghi bàn hoặc thẻ phạt.');
   };
   return h('div', { className: 'modal-backdrop', role: 'presentation', 'data-close': url(M.V.id, 'Lịch thi đấu') }, H('section', { className: 'modal public-result-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'public-result-title' },
-    H('div', { className: 'modal-head' }, H('div', null, H('span', null, m.status === 'Đã kết thúc' ? 'KẾT QUẢ TRẬN ĐẤU' : 'THÔNG TIN TRẬN ĐẤU'), H('h2', { id: 'public-result-title' }, m.round)), H('button', { type: 'button', 'aria-label': 'Đóng chi tiết trận đấu', 'data-close-btn': '' }, '×')),
+    H('div', { className: 'modal-head' }, H('div', null, H('h2', { id: 'public-result-title' }, m.round)), H('button', { type: 'button', 'aria-label': 'Đóng chi tiết trận đấu', 'data-close-btn': '' }, icon('close'))),
     H('div', { className: 'public-result-body' },
       H('div', { className: 'public-result-score' }, H('div', null, raw(teamBadge(M, m.homeTeamId)), H('b', null, M.tname(m.homeTeamId, m.homeLabel))),
         H('strong', null, H('span', null, m.homeScore ?? '—'), H('i', null, '–'), H('span', null, m.awayScore ?? '—')), H('div', null, raw(teamBadge(M, m.awayTeamId)), H('b', null, M.tname(m.awayTeamId, m.awayLabel)))),
@@ -487,7 +498,7 @@ export function scorerModal(M, key) {
   const list = Array.from(goals.reduce((m, e) => (m.set(e.matchId, [...m.get(e.matchId) || [], e]), m), new Map()).entries()).map(([id, g]) => ({ match: M.matches.find(m => m.id === id), g })).filter(x => x.match)
     .sort((a, b) => `${a.match.matchDate} ${a.match.matchTime}`.localeCompare(`${b.match.matchDate} ${b.match.matchTime}`));
   return h('div', { className: 'modal-backdrop', role: 'presentation' }, H('section', { className: 'modal scorer-detail-modal', role: 'dialog', 'aria-modal': 'true' },
-    H('div', { className: 'modal-head' }, H('div', null, H('span', null, 'CHI TIẾT BÀN THẮNG'), H('h2', null, s.name)), H('button', { type: 'button', 'aria-label': 'Đóng', 'data-close-btn': '' }, '×')),
+    H('div', { className: 'modal-head' }, H('div', null, H('h2', null, s.name)), H('button', { type: 'button', 'aria-label': 'Đóng', 'data-close-btn': '' }, icon('close'))),
     H('div', { className: 'scorer-detail-head' }, s.photoKey && s.playerId ? H('img', { src: img(`/api/player-photo/${s.playerId}`), alt: s.name }) : H('i', null, s.name.split(' ').slice(-1)[0]?.[0] || 'CT'),
       H('div', null, H('b', null, s.goals, ' bàn thắng'), H('span', null, num === null ? 'Chưa có số áo' : `Số áo ${num}`, ' · ', team?.name || 'Đội bóng'))),
     H('div', { className: 'scorer-match-list' }, list.map(({ match: m, g }) => { const opp = M.team(m.homeTeamId === s.teamId ? m.awayTeamId : m.homeTeamId), home = m.homeTeamId === s.teamId;
@@ -525,23 +536,23 @@ export function page(M) {
   const date = s => s.split('-').reverse().join('/');
   return h('main', { className: 'public-detail media-detail op-detail' },
     H('nav', { className: 'op-header', 'aria-label': 'Điều hướng giải đấu' },
-      H('button', { className: 'op-back', 'aria-label': 'Về trang chủ', 'data-go': '/' }, '← ', H('span', null, 'Trang chủ')),
-      H('a', { className: 'op-brand', href: '/' }, H('img', { src: BRAND.logo, alt: '', width: '38', height: '38' }), H('span', null, BRAND.first, H('strong', null, BRAND.strong), H('small', null, BRAND.tag))),
+      H('button', { className: 'op-back', 'aria-label': 'Về trang chủ', 'data-go': '/' }, icon('back'), H('span', null, 'Trang chủ')),
+      H('a', { className: 'op-brand', href: '/' }, H('img', { src: BRAND.logo, alt: '', width: '36', height: '36' }), H('span', null, H('b', null, '4S'), ' ', H('strong', null, BRAND.strong))),
       H('div', { className: 'op-header-links' }, H('button', { 'data-go': '/giai-dau' }, 'Giải đấu'), H('button', { 'data-go': '/truyen-thong' }, 'Truyền thông'), H('button', { 'data-tab-go': 'Thông tin giải đấu' }, 'Thông tin giải')),
-      H('button', { className: 'op-icon-button', 'aria-label': 'Tìm trận đấu', 'aria-expanded': String(!!st.search), 'data-search': '' }, icon('search')),
+      H('button', { className: 'op-icon-button op-search-btn', 'aria-label': 'Tìm trận đấu', 'aria-expanded': String(!!st.search), 'data-search': '' }, icon('search')),
       H('button', { className: 'op-icon-button op-account', 'aria-label': 'Đăng nhập', 'data-go': '/dang-nhap' }, icon('account')),
       H('button', { className: 'op-icon-button op-menu', 'aria-label': 'Mở menu', 'aria-expanded': String(!!st.menu), 'data-menu': '' }, icon('menu')),
       st.menu && H('div', { className: 'op-menu-list' }, H('button', { 'data-go': '/giai-dau' }, 'Danh sách giải đấu'), H('button', { 'data-go': '/truyen-thong' }, 'Truyền thông'), H('button', { 'data-tab-go': 'Thông tin giải đấu' }, 'Thông tin giải'), H('button', { 'data-go': '/dang-nhap' }, 'Đăng nhập'))),
     st.search && H('div', { className: 'op-search' }, H('label', { htmlFor: 'op-query' }, 'Tìm trận theo tên đội hoặc sân'), H('input', { id: 'op-query', type: 'search', value: st.query || '', placeholder: 'Ví dụ: CEO Friends' })),
     H('header', { className: 'op-hero', id: 'top' }, H('div', { className: 'op-hero-inner' }, H('div', null,
-      H('span', { className: `op-status ${V.status === 'Đã kết thúc' ? 'done' : /Đang/i.test(V.status) ? 'live' : ''}` }, V.status), H('h1', null, V.name),
-      H('div', { className: 'op-hero-meta' }, H('span', null, icon('Lịch thi đấu'), date(V.startDate), ' – ', date(V.endDate)), V.venue && H('span', null, icon('pin'), V.venue))), TROPHY),
+      (() => { const k = tState(V, M.matches); return H('span', { className: `op-status ${k === 'finished' ? 'done' : k === 'active' ? 'on' : ''}` }, T_STATE[k]); })(), H('h1', null, V.name),
+      H('div', { className: 'op-hero-meta' }, H('span', null, icon('Lịch thi đấu'), date(V.startDate), ' – ', date(V.endDate)), V.venue && H('span', null, icon('pin'), V.venue)))),
       M.topSponsors.length > 0 && H('div', { className: 'op-sponsor' }, carousel(M.topSponsors, 'NHÀ TÀI TRỢ CHÍNH'))),
     H('div', { className: `sponsor-layout ${left.length ? 'has-left' : ''} ${right.length ? 'has-right' : ''}` },
       left.length > 0 && H('aside', { className: 'sponsor-sidebar left' }, carousel(left, 'NHÀ TÀI TRỢ ĐỒNG HÀNH', true)),
       H('div', { className: 'sponsor-center' }, H('section', { className: 'public-league-body', id: 'op-tabs-area' },
         H('nav', { className: 'op-tabs', 'aria-label': 'Các mục của giải' }, M.tabs.map(n => H('a', { className: st.tab === n ? 'active' : '', 'data-tab': n, 'aria-current': st.tab === n ? 'page' : null, href: url(id, n) }, icon(n), H('span', null, n)))),
-        P && H('section', { className: 'op-panel op-info' }, H('header', null, H('h2', null, P.name)), H('p', null, M.tname(P.teamId), P.number == null ? '' : ` · Số áo ${P.number}`, P.position ? ` · ${P.position}` : ''), H('a', { href: url(id, null, 'doi-bong', P.teamId) }, 'Xem đội bóng →')),
+        P && H('section', { className: 'op-panel op-info' }, H('header', null, H('h2', null, P.name)), H('p', null, M.tname(P.teamId), P.number == null ? '' : ` · Số áo ${P.number}`, P.position ? ` · ${P.position}` : ''), H('a', { href: url(id, null, 'doi-bong', P.teamId) }, 'Xem đội bóng', icon('arrow'))),
         st.teamId > 0 && H('section', { className: 'op-panel op-info' }, H('header', null, H('h2', null, 'Cầu thủ · ', M.tname(st.teamId))),
           roster.length ? H('ul', null, roster.map(p => H('li', null, H('a', { href: url(id, null, 'cau-thu', p.id) }, p.name)))) : H('p', null, 'Chưa có danh sách cầu thủ công khai.')),
         raw(strip(M.S.partners.filter(p => p.positions.includes('strip') && partnerOn(p, id, M.page)))?.__html || ''),

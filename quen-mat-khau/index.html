@@ -3,65 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2e20">
   <title>Quên mật khẩu | 4S Media</title>
-  <meta name="description" content="Hệ thống quản lý giải bóng đá của 4S Media">
-  <link rel="preload" as="image" href="/assets/img/4smedia-logo.png">
-  <link rel="icon" href="/assets/img/4smedia-logo.png">
+  <meta name="description" content="4S Media — lịch thi đấu, bảng xếp hạng và livestream các giải bóng đá phong trào tại Đà Nẵng.">
+  <link rel="icon" href="/assets/img/4s-mark.webp">
+  <link rel="preload" href="/assets/fonts/BarlowCondensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body data-route="forgot">
-<main class="media-v2" id="home">
-  <header class="v2-header">
-    <div class="v2-shell v2-nav">
-      <a class="v2-brand" href="/">
-        <img src="/assets/img/4smedia-logo.png" alt="" width="43" height="43">
-        <span>4S <strong>MEDIA</strong><small>FOOTBALL &amp; SPORTS MEDIA</small></span>
-      </a>
-      <nav aria-label="Menu chính" class="v2-links">
-        <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>Trang chủ</a>
-        <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg>Giải đấu</a>
-        <a href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Lịch thi đấu</a>
-        <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"/></svg>Bảng xếp hạng</a>
-        <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"/></svg>Truyền thông</a>
-      </nav>
-      <div class="v2-nav-actions">
-        <button class="v2-search-toggle" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Tìm giải đấu, đội bóng…</span></button>
-        <button class="v2-login">Đăng nhập</button>
-        <button class="v2-menu" aria-label="Mở menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      </div>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<header class="v2-header">
+  <div class="v2-shell v2-nav">
+    <a class="v2-brand" href="/" aria-label="4S Media — Trang chủ">
+      <img src="/assets/img/4s-mark.webp" alt="" width="36" height="36">
+      <span><b>4S</b> <strong>MEDIA</strong></span>
+    </a>
+    <nav aria-label="Menu chính" class="v2-links">
+      <a href="/">Trang chủ</a>
+      <a href="/giai-dau">Giải đấu</a>
+      <a href="/lich-thi-dau">Lịch thi đấu</a>
+      <a href="/bang-xep-hang">Bảng xếp hạng</a>
+      <a href="/truyen-thong">Truyền thông</a>
+    </nav>
+    <div class="v2-nav-actions">
+      <button class="v2-search-toggle" type="button" aria-expanded="false" aria-label="Tìm giải đấu, đội bóng"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"></svg><span>Tìm giải, đội bóng</span></button>
+      <button class="v2-login" type="button">Đăng nhập</button>
+      <button class="v2-menu" type="button" aria-label="Mở menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></svg></button>
     </div>
-  </header>
-
-
-  <section class="v2-shell auth-page">
+  </div>
+</header>
+<main id="main" class="auth-page">
+  <div class="v2-shell auth-grid">
+    <div class="auth-aside" aria-hidden="true">
+      <img src="/assets/img/4smedia-logo.webp" alt="" width="320" height="320">
+    </div>
     <section class="auth-dialog" aria-labelledby="auth-title">
-      <a class="auth-close" href="/" aria-label="Về trang chủ">×</a>
-      <img class="auth-mark media-brand-logo" src="/assets/img/4smedia-logo.png" alt="4S Media" width="46" height="46">
+      <a class="auth-close" href="/" aria-label="Về trang chủ"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></svg></a>
       <h1 id="auth-title">Quên mật khẩu</h1>
       <p>Nhập Gmail đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</p>
       <form data-auth="forgot">
         <label>Địa chỉ Gmail<input type="email" required placeholder="tenban@gmail.com" autocomplete="email" name="email"></label>
         <button type="submit">Gửi liên kết đặt lại</button>
       </form>
-      <a class="auth-switch" href="/dang-nhap">← Quay lại đăng nhập</a>
+      <p class="auth-switch">Nhớ ra mật khẩu? <a href="/dang-nhap">Quay lại đăng nhập</a></p>
     </section>
-  </section>
-
-  <footer class="v2-shell v2-footer">
-    <a href="/cau-lac-bo">Câu lạc bộ</a>
-    <span>© 2026 4S Media</span>
-    <span>Đà Nẵng · Việt Nam</span>
-  </footer>
-
-  <nav class="v2-mobile-nav" aria-label="Điều hướng nhanh">
-    <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg><span>Trang chủ</span></a>
-    <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"/></svg><span>Giải đấu</span></a>
-    <a href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Lịch thi đấu</span></a>
-    <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"/></svg><span>BXH</span></a>
-    <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"/></svg><span>Truyền thông</span></a>
-  </nav>
+  </div>
 </main>
-
+<footer class="v2-footer">
+  <div class="v2-shell v2-footer-inner">
+    <div class="v2-footer-brand">
+      <img src="/assets/img/4smedia-logo.webp" alt="4S Media — Trọn vẹn từng khoảnh khắc" width="120" height="120" loading="lazy">
+      <p>Livestream, hình ảnh và dữ liệu cho bóng đá phong trào Đà Nẵng.</p>
+    </div>
+    <nav class="v2-footer-links" aria-label="Liên kết cuối trang">
+      <a href="/giai-dau">Giải đấu</a>
+      <a href="/lich-thi-dau">Lịch thi đấu</a>
+      <a href="/bang-xep-hang">Bảng xếp hạng</a>
+      <a href="/cau-lac-bo">Câu lạc bộ</a>
+      <a href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ Zalo 0905 056 188</a>
+    </nav>
+    <p class="v2-footer-meta"><span>© 2026 4S Media</span><span>Đà Nẵng · Việt Nam</span></p>
+  </div>
+</footer>
+<nav class="v2-mobile-nav" aria-label="Điều hướng nhanh">
+  <a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"></svg><span>Trang chủ</span></a>
+  <a href="/giai-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 1h8"></svg><span>Giải đấu</span></a>
+  <a href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"></svg><span>Lịch</span></a>
+  <a href="/bang-xep-hang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17v-4h2v4zm5 0V8h2v9zm5 0V3h2v14z"></svg><span>BXH</span></a>
+  <a href="/truyen-thong"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm7 3 6 4-6 4z"></svg><span>Truyền thông</span></a>
+</nav>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
